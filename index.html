@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add iPhone</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+        margin: 0;
+        padding: 0;
+      }
+
+      h1 {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 2rem;
+        color: #111;
+      }
+
+      form {
+        background-color: #fff;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        margin-top: 30px;
+        color: #000;
+        border-bottom: 2px solid #e5e5e5;
+        padding-bottom: 6px;
+      }
+
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        font-weight: 500;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus,
+      textarea:focus {
+        border-color: #0071e3;
+        box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+        outline: none;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      input[type="submit"] {
+        display: block;
+        width: 100%;
+        margin-top: 30px;
+        padding: 14px;
+        background-color: #0071e3;
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #005bb5;
+      }
+
+      div {
+        margin-bottom: 25px;
+      }
+
+      @media (max-width: 600px) {
+        form {
+          padding: 25px;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Add iPhone</h1>
+    <form action="http://localhost:3000/addiphones" method="post">
+      <div>
+        <h2>Add Products</h2>
+        <label for="productname">Product name</label>
+        <input type="text" name="product_name" required/>
+
+        <label for="producturl">Product URL</label>
+        <input type="text" name="product_url" required/>
+      </div>
+
+      <div>
+        <h2>Add product description</h2>
+        <label for="product_description">Product description</label>
+        <textarea name="product_description" cols="30" rows="10" required></textarea>
+
+        <label for="product_brief_description">Product brief description</label>
+        <textarea
+          name="product_brief_description"
+          cols="30"
+          rows="10" required
+        ></textarea>
+
+        <label for="product_img">Product image URL</label>
+        <input type="text" name="product_img" required />
+
+        <label for="product_link">Product link URL</label>
+        <input type="text" name="product_link" required/>
+      </div>
+
+      <div>
+        <h2>Add product price</h2>
+        <label for="starting_price">Starting price</label>
+        <input type="text" name="starting_price" required/>
+
+        <label for="price_range">Price range</label>
+        <input type="text" name="price_range" required/>
+      </div>
+
+      <div>
+        <h2>About order</h2>
+        <label for="order_id">Order ID</label>
+        <input type="text" name="order_id" />
+        <input type="hidden" name="product_id" value="" id="product_id" required/>
+      </div>
+
+      <div>
+        <h2>About user</h2>
+        <label for="user_name">User name</label>
+        <input type="text" name="user_name" required/>
+
+        <label for="user_password">Password</label>
+        <input type="password" name="user_password" required/>
+      </div>
+
+      <input type="submit" value="Add product" />
+    </form>
+  </body>
+</html>
